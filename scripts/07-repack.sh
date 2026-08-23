@@ -25,7 +25,7 @@ if [[ -f "$LIVE_DIR/install-sources.yaml" ]]; then
 - default: true
   description:
     en: ${DISTRO_NAME:-Custom Ubuntu}
-  id: custom-desktop
+  id: ubuntu-desktop
   locale_support: locale-only
   name:
     en: ${DISTRO_NAME:-Custom Ubuntu}
@@ -33,6 +33,17 @@ if [[ -f "$LIVE_DIR/install-sources.yaml" ]]; then
   size: ${SIZE_BYTES}
   type: fsimage
   variant: desktop
+- default: false
+  description:
+    en: ${DISTRO_NAME:-Custom Ubuntu} (Minimal)
+  id: ubuntu-desktop-minimal
+  locale_support: locale-only
+  name:
+    en: ${DISTRO_NAME:-Custom Ubuntu} (Minimal)
+  path: filesystem.squashfs
+  size: ${SIZE_BYTES}
+  type: fsimage
+  variant: minimal
 EOF
   log "rewrote install-sources.yaml for the flattened image"
 fi
